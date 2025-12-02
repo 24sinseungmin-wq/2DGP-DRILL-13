@@ -76,7 +76,6 @@ class Run:
         self.boy.y += self.boy.ydir * RUN_SPEED_PPS * game_framework.frame_time
 
 
-
     def draw(self):
         sx=self.boy.x-common.court.window_left
         sy=self.boy.y-common.court.window_bottom
@@ -97,6 +96,7 @@ class Boy:
         self.font = load_font('ENCR10B.TTF', 16)
 
         self.x, self.y = common.court.w/2,common.court.h/2
+        self.ball=0
 
         self.frame = 0
         self.face_dir = 1
@@ -150,4 +150,7 @@ class Boy:
         return self.x - 20, self.y - 50, self.x + 20, self.y + 50
 
     def handle_collision(self, group, other):
-        pass
+        match group:
+            case 'boy:ball':
+                self.ball += 1
+                print(f'collected ball:{self.ball}/100')

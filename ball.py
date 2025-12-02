@@ -1,6 +1,5 @@
 from pico2d import load_image, load_font, draw_rectangle, get_canvas_width, get_canvas_height, clamp
-import game_world
-import common
+import game_world,common
 import random
 
 DEF_RANGE_TOP=890
@@ -16,6 +15,11 @@ class Ball:
     image = None
 
     def __init__(self):
+        #기본 랜덤-플레이어가 이동 가능한 모든 영역
+        #self.x=random.randint(10,common.court.w-10-1)
+        #self.y=random.randint(10,common.court.h-10-1)
+
+        #사다리꼴 풋살 경기장 내
         self.y = random.randint(DEF_RANGE_BOTTOM,DEF_RANGE_TOP)
         x_range_delta_mul=float(self.y-DEF_RANGE_BOTTOM)/(DEF_RANGE_TOP-DEF_RANGE_BOTTOM)
         self.x = random.randint(int(DEF_RANGE_LEFT_TOP+TOP_BOTTOM_DELTA*x_range_delta_mul),int(DEF_RANGE_RIGHT_TOP-TOP_BOTTOM_DELTA*x_range_delta_mul))

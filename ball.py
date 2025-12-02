@@ -7,8 +7,8 @@ class Ball:
     image = None
 
     def __init__(self):
-        self.x = random.randint(30,common.court.w-30-1)
-        self.y = random.randint(50,common.court.h-50-1)
+        self.x = random.randint(10,common.court.w-10-1)
+        self.y = random.randint(10,common.court.h-10-1)
         if Ball.image == None:
             Ball.image = load_image('ball21x21.png')
 
